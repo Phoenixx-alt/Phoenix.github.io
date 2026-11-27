@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faculty Workload Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">Faculty Workload Planner</a>
+      <a class="button" href="#waiting">View unassigned tasks</a>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="intro">
+      <h1>Faculty Workload Planner</h1>
+      <p>View weekly teaching, committee and advising hours for the current term.</p>
+    </section>
+
+    <section class="summary" aria-label="Plan summary">
+      <div>
+        <span class="label">Tasks assigned</span>
+        <strong>15 of 18</strong>
+      </div>
+      <div>
+        <span class="label">Tasks waiting</span>
+        <strong>3</strong>
+      </div>
+      <div>
+        <span class="label">Faculty members</span>
+        <strong>5</strong>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faculty-heading">
+      <h2 id="faculty-heading">Faculty workload</h2>
+      <p class="helper">Expand a faculty member to see their assigned responsibilities.</p>
+      <div class="faculty-tools">
+        <label for="faculty-search">Search faculty</label>
+        <input id="faculty-search" type="search" placeholder="Name or department">
+        <button id="toggle-faculty" class="plain-button" type="button">Expand all</button>
+        <span id="search-status" aria-live="polite">Showing 5 faculty members</span>
+      </div>
+
+      <details class="faculty" open>
+        <summary>
+          <span><strong>Bhim Shankaram</strong><small>Design</small></span>
+          <span class="hours">9 of 16 h</span>
+        </summary>
+        <div class="meter"><span style="width:56%"></span></div>
+        <ul class="tasks">
+          <li><span>Design Thinking <em>Course</em></span><b>4 h</b></li>
+          <li><span>Design Thinking Studio <em>Lab</em></span><b>2 h</b></li>
+          <li><span>Student advising <em>Advising</em></span><b>3 h</b></li>
+        </ul>
+      </details>
+
+      <details class="faculty">
+        <summary>
+          <span><strong>Dr. Indu Bala</strong><small>Mathematics</small></span>
+          <span class="hours">12 of 16 h</span>
+        </summary>
+        <div class="meter"><span style="width:75%"></span></div>
+        <ul class="tasks">
+          <li><span>Mathematics <em>Course</em></span><b>4 h</b></li>
+          <li><span>Mathematics Tutorial <em>Course</em></span><b>3 h</b></li>
+          <li><span>Curriculum committee <em>Committee</em></span><b>3 h</b></li>
+          <li><span>Student advising <em>Advising</em></span><b>2 h</b></li>
+        </ul>
+      </details>
+
+      <details class="faculty">
+        <summary>
+          <span><strong>Dr. Puneet Kumar</strong><small>Computer Science</small></span>
+          <span class="hours">9 of 14 h</span>
+        </summary>
+        <div class="meter"><span style="width:64%"></span></div>
+        <ul class="tasks">
+          <li><span>Orientation to Computing <em>Course</em></span><b>4 h</b></li>
+          <li><span>Orientation Lab <em>Lab</em></span><b>2 h</b></li>
+          <li><span>Admissions committee <em>Committee</em></span><b>3 h</b></li>
+        </ul>
+      </details>
+
+      <details class="faculty">
+        <summary>
+          <span><strong>Tiyas Sarkar</strong><small>Computer Science</small></span>
+          <span class="hours">10 of 16 h</span>
+        </summary>
+        <div class="meter"><span style="width:63%"></span></div>
+        <ul class="tasks">
+          <li><span>Python <em>Course</em></span><b>4 h</b></li>
+          <li><span>Python Lab <em>Lab</em></span><b>4 h</b></li>
+          <li><span>Student advising <em>Advising</em></span><b>2 h</b></li>
+        </ul>
+      </details>
+
+      <details class="faculty">
+        <summary>
+          <span><strong>Tarun</strong><small>Information Technology</small></span>
+          <span class="hours">8 of 16 h</span>
+        </summary>
+        <div class="meter"><span style="width:50%"></span></div>
+        <ul class="tasks">
+          <li><span>Internet Programming <em>Course</em></span><b>4 h</b></li>
+          <li><span>Internet Programming Lab <em>Lab</em></span><b>4 h</b></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="section" id="waiting" aria-labelledby="waiting-heading">
+      <h2 id="waiting-heading">Waiting for a faculty member</h2>
+      <p class="helper">These tasks still need to be assigned.</p>
+      <ul class="waiting-list">
+        <li>
+          <span>Timetable committee <em>Committee</em></span>
+          <b>2 h</b>
+        </li>
+        <li>
+          <span>Exam invigilation <em>Committee</em></span>
+          <b>3 h</b>
+        </li>
+        <li>
+          <span>Student mentoring <em>Advising</em></span>
+          <b>2 h</b>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="balance-heading">
+      <h2 id="balance-heading">Workload balance</h2>
+      <p class="helper">Assigned hours compared with each person’s weekly target.</p>
+      <div class="balance-list">
+        <div class="balance-row">
+          <span>Bhim Shankaram</span>
+          <div class="meter"><span style="width:56%"></span></div>
+          <b>56%</b>
+        </div>
+        <div class="balance-row">
+          <span>Dr. Indu Bala</span>
+          <div class="meter"><span style="width:75%"></span></div>
+          <b>75%</b>
+        </div>
+        <div class="balance-row">
+          <span>Dr. Puneet Kumar</span>
+          <div class="meter"><span style="width:64%"></span></div>
+          <b>64%</b>
+        </div>
+        <div class="balance-row">
+          <span>Tiyas Sarkar</span>
+          <div class="meter"><span style="width:63%"></span></div>
+          <b>63%</b>
+        </div>
+        <div class="balance-row">
+          <span>Tarun</span>
+          <div class="meter"><span style="width:50%"></span></div>
+          <b>50%</b>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Faculty workload plan · Sample term overview</div>
+  </footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
